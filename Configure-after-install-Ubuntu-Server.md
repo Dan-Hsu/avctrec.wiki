@@ -41,7 +41,7 @@
 
 # [Manage network by Ubuntu GUI after install](https://github.com/Dan-Hsu/avctrec/wiki/Configure-after-install-Ubuntu-Server#manage-network-by-ubuntu-gui-after-install)
 
-[Issue :](https://github.com/Dan-Hsu/avctrec/wiki/Configure-after-install-Ubuntu-Server#issue-)  
+### [Issue :](https://github.com/Dan-Hsu/avctrec/wiki/Configure-after-install-Ubuntu-Server#issue-)  
      wired network shows unmanaged on Ubuntu Server desktop network option
 ### [Edit configure file](https://github.com/Dan-Hsu/avctrec/wiki/Configure-after-install-Ubuntu-Server#edit-configure-file)  
      sudo vi /etc/netplan/00-installer-config.yaml  
