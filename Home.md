@@ -4,4 +4,4 @@ Welcome to the avctrec wiki!
  - [Configure after install Ubuntu Server](https://github.com/Dan-Hsu/avctrec/wiki/Configure-after-install-Ubuntu-Server)
 
 # [Docker](https://github.com/rlaich/avctrec/wiki#docker)
- - [Docker install](https://github.com/rlaich/avctrec/wiki/Docker-install)
+ - [Docker install](https://github.com/Dan-Hsu/avctrec/wiki/Docker-install)
