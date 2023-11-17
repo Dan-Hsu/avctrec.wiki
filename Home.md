@@ -11,5 +11,5 @@ Welcome to the avctrec wiki!
 ## Oauth2
  - [Oauth2 study](https://github.com/Dan-Hsu/avctrec/wiki/Oauth2-study)  
 
-### Setup servers
+## Setup servers
  - [NTP](https://github.com/Dan-Hsu/avctrec/wiki/NTP)
