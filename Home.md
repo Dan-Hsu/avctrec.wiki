@@ -9,4 +9,7 @@ Welcome to the avctrec wiki!
  - [Docker CPU Memory usage limit](https://github.com/Dan-Hsu/avctrec/wiki/Docker-CPU-Memory-usage-limit)  
 
 ## Oauth2
- - [Oauth2 study](https://github.com/Dan-Hsu/avctrec/wiki/Oauth2-study)
+ - [Oauth2 study](https://github.com/Dan-Hsu/avctrec/wiki/Oauth2-study)  
+
+### Setup servers
+ - [NTP](https://github.com/Dan-Hsu/avctrec/wiki/NTP)
