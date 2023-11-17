@@ -16,23 +16,24 @@ JWT is composed by 3 parts, divide by ".". Each part is a **base64url** string f
  - **"Authorization" : "Bearer JWT"**  
  - Header and Pyaload in JSON  
 
-     JWT Header (JOSE Header)  
-     {    
-          "alg":"RS256",  
-          "typ":""JWT"  
-     }  
-
-     JWT payload (JWT Claims Set)
-     {  
-         "iss": "https://contoso.org/services/oauth2",  
-         "sub": "Oauth_user",  
-         "aud": "913232B78A9411E78085BA0EE82E0216",  
-         "scope": "Redfish.Role.Administrator",  
-         "exp": 1686834000,  
-         "nbf": 1686834000,  
-         "iat": 1686834000,  
-         "jti": "97d52311-5f55-4482-b947-8a70c326fdfd"  
-     }  
+```
+JWT Header (JOSE Header)  
+{    
+    "alg":"RS256",  
+    "typ":""JWT"  
+}  
+JWT payload (JWT Claims Set)
+{  
+    "iss": "https://contoso.org/services/oauth2",  
+    "sub": "Oauth_user",  
+    "aud": "913232B78A9411E78085BA0EE82E0216",  
+    "scope": "Redfish.Role.Administrator",  
+    "exp": 1686834000,  
+    "nbf": 1686834000,  
+    "iat": 1686834000,  
+    "jti": "97d52311-5f55-4482-b947-8a70c326fdfd"  
+}  
+```
 
 
 ### Generate JWT flow prototype (RS256) on Linux  
@@ -92,6 +93,7 @@ A JSON Web Key (JWK) is a JavaScript Object Notation (JSON) data structure that 
            - Schema defined : Discover mode/Offline mode
            - Test target :Offline mode
       - Implemented properties  
+```
      {..."OAuth2": {  
              "ServiceEnabled": true,  
              "OAuth2Service": {  
@@ -103,7 +105,7 @@ A JSON Web Key (JWK) is a JavaScript Object Notation (JSON) data structure that 
                  "Mode": "Offline"  
              }  
          },...}  
-
+```
 
  - Supported JWT algorithm  
       - RS256/RS384/RS512   
@@ -114,7 +116,7 @@ A JSON Web Key (JWK) is a JavaScript Object Notation (JSON) data structure that 
                 - prime256v1/secp384r1/secp521r1  
 
  - Generate key pair for ES256/ES384/ES512  
-     
+```     
     ES256  
     openssl ecparam -name prime256v1 -genkey -noout -out eckey.pem  
     openssl pkcs8 -topk8 -nocrypt -in eckey.pem -out key.pem  
@@ -129,7 +131,7 @@ A JSON Web Key (JWK) is a JavaScript Object Notation (JSON) data structure that 
     openssl ecparam -name secp521r1 -genkey -noout -out eckey.pem  
     openssl pkcs8 -topk8 -nocrypt -in eckey.pem -out key.pem  
     openssl ec -in key.pem -pubout > pubkey.pem  
-     
+```     
 
  - Test scope
       - Test implemented property in AccountService resource.
