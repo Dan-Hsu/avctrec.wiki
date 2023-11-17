@@ -117,17 +117,17 @@ A JSON Web Key (JWK) is a JavaScript Object Notation (JSON) data structure that 
 
  - Generate key pair for ES256/ES384/ES512  
 ```     
-    ES256  
+ES256  
     openssl ecparam -name prime256v1 -genkey -noout -out eckey.pem  
     openssl pkcs8 -topk8 -nocrypt -in eckey.pem -out key.pem  
     openssl ec -in key.pem -pubout > pubkey.pem  
 
-    ES384  
+ES384  
     openssl ecparam -name secp384r1 -genkey -noout -out eckey.pem  
     openssl pkcs8 -topk8 -nocrypt -in eckey.pem -out key.pem  
     openssl ec -in key.pem -pubout > pubkey.pem  
 
-    ES512  
+ES512  
     openssl ecparam -name secp521r1 -genkey -noout -out eckey.pem  
     openssl pkcs8 -topk8 -nocrypt -in eckey.pem -out key.pem  
     openssl ec -in key.pem -pubout > pubkey.pem  
