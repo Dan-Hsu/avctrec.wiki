@@ -92,18 +92,18 @@ A JSON Web Key (JWK) is a JavaScript Object Notation (JSON) data structure that 
            - Schema defined : Discover mode/Offline mode
            - Test target :Offline mode
       - Implemented properties  
-
-     {..."OAuth2": {
-             "ServiceEnabled": true,
-             "OAuth2Service": {
-                 "Issuer": "",
-                 "OAuthServiceSigningKeys": "eyJrZXlzIjogW3siY3J2IjogIlAtNTIxIiwgIngiOiAiV2g2THpVMmhLNXVjNGxvaHB4b0lqcnoxSlZNTXRPWmd3MlJ1Z01COXlYMFhueXpsTGZYMXJxVUNGVUd0UDVKMHlHTmdZcGlMSDB2cktYRkxCZVlQNFZvIiwgInkiOiAiM2hSNUs3elg5Vi1yX1BCXzExVjZWRGZyakhvbGVTN3JGaVJPcHA3N3JiZGNacGtqNHZXRzNOV3ptbktuaWUwZHZEelAwckpTbEFhMnF3RzJpVHFEY01VIiwgImt0eSI6ICJFQyIsICJraWQiOiAiX1Z5bDBJSW05d1ZaWmEwMWs4X0llaEo3T0lUd0dkZzcxczMzNUVpWHZ5TSJ9XX0=",
+     {..."OAuth2": {  
+             "ServiceEnabled": true,  
+             "OAuth2Service": {  
+                 "Issuer": "",  
+                 "OAuthServiceSigningKeys": "eyJrZXlzIjogW3siY3J2IjogIlAtNTIxIiwgIngiOiAiV2g2THpVMmhLNXVjNGxvaHB4b0lqcnoxSlZNTXRPWmd3MlJ1Z01COXlYMFhueXpsTGZYMXJxVUNGVUd0UDVKMHlHTmdZcGlMSDB2cktYRkxCZVlQNFZvIiwgInkiOiAiM2hSNUs3elg5Vi1yX1BCXzExVjZWRGZyakhvbGVTN3JGaVJPcHA3N3JiZGNacGtqNHZXRzNOV3ptbktuaWUwZHZEelAwckpTbEFhMnF3RzJpVHFEY01VIiwgImt0eSI6ICJFQyIsICJraWQiOiAiX1Z5bDBJSW05d1ZaWmEwMWs4X0llaEo3T0lUd0dkZzcxczMzNUVpWHZ5TSJ9XX0=",  
                  "Audience": [
                      "83993184C29B4E7E9E609A5C5F5E0850"
-                 ],
-                 "Mode": "Offline"
-             }
-         },...}
+                 ],  
+                 "Mode": "Offline"  
+             }  
+         },...}  
+
 
  - Supported JWT algorithm  
       - RS256/RS384/RS512   
