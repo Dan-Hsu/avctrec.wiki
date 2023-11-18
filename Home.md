@@ -13,4 +13,5 @@ Welcome to the avctrec wiki!
 
 ## Setup servers
  - [NTP](https://github.com/Dan-Hsu/avctrec/wiki/NTP)  
+ - [PXEBoot](https://github.com/Dan-Hsu/avctrec/wiki/PXEBoot)  
  - [OpenSLP](https://github.com/Dan-Hsu/avctrec/wiki/OpenSLP)
