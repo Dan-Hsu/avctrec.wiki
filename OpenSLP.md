@@ -47,4 +47,4 @@ slptool -u ${IP} findsrvs service:management-hardware.Lenovo:lenovo-xclarity-con
 
 ### Ref
 [OpenSLP web site](http://www.openslp.org/doc/html/UsersGuide/Installation.html)  
-[Install and test with multiple version OpenSSL](https://github.com/rlaich/avctrec/wiki/Install-and-test-with-multiple-version-OpenSSL)  
+[Install and test with multiple version OpenSSL](https://github.com/Dan-Hsu/avctrec/wiki/Install-and-test-with-multiple-version-OpenSSL)  
