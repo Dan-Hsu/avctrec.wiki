@@ -13,6 +13,7 @@ Welcome to the avctrec wiki!
 
 ## Setup servers
  - [NTP](https://github.com/Dan-Hsu/avctrec/wiki/NTP)  
+ - [OpenLDAP with TLS](https://github.com/Dan-Hsu/avctrec/wiki/OpenLDAP-with-TLS)
  - [Oracle Unified Directory](https://github.com/Dan-Hsu/avctrec/wiki/Oracle-Unified-Directory)
  - [Setup LDAP - AD Forest](https://github.com/Dan-Hsu/avctrec/wiki/Setup-LDAP---AD-Forest)
  - [PXEBoot](https://github.com/Dan-Hsu/avctrec/wiki/PXEBoot)  
