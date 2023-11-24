@@ -82,3 +82,72 @@ Note:
         * ldapscert_wildcard.pem, ldapskey_wildcard.pem
         * ldapscert_fqdn.pem, ldapskey_fqdn.pem
         * slapd.conf
+
+### Install OpenLDAP 2.4.47
+* Download package and install
+```
+wget ftp://ftp.openldap.org/pub/OpenLDAP/openldap-release/openldap-2.4.47.tgz
+tar -zxf openldap-2.4.47.tgz
+cd openldap-2.4.47
+./configure --with-tls=openssl --enable-crypt=yes --enable-ldap=yes
+make depend
+make
+make test (optional)
+make install
+```
+
+* Check lib
+```
+ldd /usr/local/libexec/slapd 
+```
+* Response should be
+```
+linux-vdso.so.1 =>  (0x00007ffc07b8f000)
+libdb-5.3.so => /lib64/libdb-5.3.so (0x00007f9044961000)
+libssl.so.1.1 => /lib64/libssl.so.1.1 (0x00007f90446cf000)
+libcrypto.so.1.1 => /lib64/libcrypto.so.1.1 (0x00007f90441e8000)
+libresolv.so.2 => /lib64/libresolv.so.2 (0x00007f9043fcf000)
+libpthread.so.0 => /lib64/libpthread.so.0 (0x00007f9043db3000)
+libc.so.6 => /lib64/libc.so.6 (0x00007f90439e6000)
+libdl.so.2 => /lib64/libdl.so.2 (0x00007f90437e2000)
+/lib64/ld-linux-x86-64.so.2 (0x00007f9044d20000)
+```
+
+* Setup access and prepare certificate, schema then change ownership of files
+```
+groupadd -g 55 ldap
+useradd  -g 55 -u 55 -s /sbin/nologin -d /var/lib/ldap -c "OpenLDAP server" ldap
+chown ldap:ldap /usr/local/etc/openldap -R
+```
+* Put certificate files under /usr/local/etc/openldap/certs, for example
+    * /usr/local/etc/openldap/certs/rootca.crt
+    * /usr/local/etc/openldap/certs/ldapscert_wildcard.pem
+    * /usr/local/etc/openldap/certs/ldapskey_wildcard.pem
+    * add rfc2307bis.schema
+    * /usr/local/etc/openldap/schema/rfc2307bis.schema  
+
+* Edit slapd.conf and run up, check the listen port
+```
+/usr/local/libexec/slapd -h "ldap:/// ldapi:/// ldaps:///" -d 256
+netstat -tunlp
+```
+* slapd.conf (ref to openldapcerts)
+* port 389 and 636 should display in response of netstat -tunlp
+
+* Import LDAP tree and test
+```
+ldapadd -c -Wx -D "cn=Manager,dc=imm,dc=avct,dc=com" -H ldap://127.0.0.1 -a -f /tmp/ldap_dump-opensuse_mod.ldif
+ldapsearch -x uid=hurdle -b dc=imm,dc=avct,dc=com
+```
+
+* Setup firewall
+```
+firewall-cmd --permanent --add-service=ldap
+firewall-cmd --permanent --add-service=ldaps
+firewall-cmd --reload
+```
+
+* Test tls 1.3 by openssl command
+```
+openssl s_client -connect 10.162.243.204:636 -tls1_3
+```
