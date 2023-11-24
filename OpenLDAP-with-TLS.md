@@ -151,3 +151,22 @@ firewall-cmd --reload
 ```
 openssl s_client -connect 10.162.243.204:636 -tls1_3
 ```
+
+### Test LDAP connection (CP4) with CentOS(10.162.247.228)
+```
+system> ldap -a locld -b client -c cn=Manager,dc=imm,dc=avct,dc=com -g member -l description -r ou=login,dc=imm,dc=avct,dc=com -rbs disabled -s3ip 10.162.247.228 -s3pn 389  -u uid -v off -p secret -pc secret
+```
+* After set LDAP configuration in BMC, connect to bmc with LDAP user (hurdle)
+
+### Test LDAPs connection
+* Change CentOS server IPv4 IP to 10.162.243.204, than add record HOST(AAAA) openldap in tfb.com DNS server(10.162.243.203)
+* Set BMC DNS server to 10.162.243.203
+* Add LDAPs server configuration
+```
+system> ldap -s2ip openldap.tfb.com -s2pn 636
+```
+
+* Import rootca.der as trusted certificate by sslcfg command and enable client security in order to enable LDAPs
+* Login BMC with LDAP user hurdle
+
+***
