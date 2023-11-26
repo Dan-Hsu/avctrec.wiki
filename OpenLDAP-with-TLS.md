@@ -189,24 +189,24 @@ yum -y install openldap compat-openldap openldap-clients openldap-servers openld
 ```
 
 * Enable Service
-```
-systemctl start slapd
-systemctl enable slapd
-netstat -tunlp | grep 389  # Check 389 port is listened
-```
+    ```
+    systemctl start slapd
+    systemctl enable slapd
+    netstat -tunlp | grep 389  # Check 389 port is listened
+    ```
 
 * Set Manager password(secret)
-```
-slappasswd -h {SSHA} -s secret
-```
+    ```
+    slappasswd -h {SSHA} -s secret
+    ```
 
 * Set base configuration by import db.ldif, here set values to match OpenSuse OpenLDAP settings.
-```
-ldapmodify -Y EXTERNAL  -H ldapi:/// -f db.ldif
-```
-* olcSuffix : root/base
-* olcRootDN : Manager
-* olcRootPW : Manager password
+    ```
+    ldapmodify -Y EXTERNAL  -H ldapi:/// -f db.ldif
+    ```
+    * olcSuffix : root/base
+    * olcRootDN : Manager
+    * olcRootPW : Manager password
 
 * db.ldif
 ```
@@ -227,15 +227,15 @@ olcRootPW: {SSHA}+s5drqMbhSIGDmyV/aipsR2QGC6cR//0
 ```
 
 * Import schemas
-```
-ldapadd -Y EXTERNAL -H ldapi:/// -f /etc/openldap/schema/cosine.ldif
-ldapadd -Y EXTERNAL -H ldapi:/// -f /etc/openldap/schema/rfc2307bis.ldif
-ldapadd -Y EXTERNAL -H ldapi:/// -f /etc/openldap/schema/inetorgperson.ldif
-```
-* Get rfc2307bis.ldif
-```
-curl https://gist.githubusercontent.com/m4ldonado/d6616b1b86a1792a9488123320d5a0fd/raw/57c629e6f951dea836ac14476e4b6a363ce30d30/rfc2307bis.ldif > /etc/openldap/schema/rfc2307bis.ldif
-```
+    ```
+    ldapadd -Y EXTERNAL -H ldapi:/// -f /etc/openldap/schema/cosine.ldif
+    ldapadd -Y EXTERNAL -H ldapi:/// -f /etc/openldap/schema/rfc2307bis.ldif
+    ldapadd -Y EXTERNAL -H ldapi:/// -f /etc/openldap/schema/inetorgperson.ldif
+    ```
+    * Get rfc2307bis.ldif
+    ```
+    curl https://gist.githubusercontent.com/m4ldonado/d6616b1b86a1792a9488123320d5a0fd/raw/57c629e6f951dea836ac14476e4b6a363ce30d30/rfc2307bis.ldif > /etc/openldap/schema/rfc2307bis.ldif
+    ```
 Note: Usually, it recommend to import nis.ldif, but it will response error when import LDAP tree with
 ```
 objectClass: posixGroup
@@ -264,7 +264,7 @@ firewall-cmd --permanent --add-service=ldap
 firewall-cmd --reload
 ```
 * Set rsyslog, record LDAP log in /var/log/ldap.log
-```
-echo 'local4.* /var/log/ldap.log' >> /etc/rsyslog.conf
-systemctl restart rsyslog
-```
+    ```
+    echo 'local4.* /var/log/ldap.log' >> /etc/rsyslog.conf
+    systemctl restart rsyslog
+    ```
