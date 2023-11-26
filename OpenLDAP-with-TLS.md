@@ -298,3 +298,35 @@ firewall-cmd --reload
         * FQDN: openldap.test.com
     * [rootca.crt]
     * [rootca.der]
+
+### Setup server certificate configurations and firewalls
+* Setup server certificate configurations
+    * Set certificate owner and privilege
+    ```
+    chown -R ldap:ldap /etc/openldap/certs/*.pem
+    chmod 666 /etc/openldap/certs/*.*
+    ```
+    * Modify certificate file and key file configuration in cn=config
+    ```
+    ldapmodify -Y EXTERNAL -H ldapi:/// -f certs.ldif
+    ldapmodify -Y EXTERNAL -H ldapi:/// -f key.ldif
+    slaptest -u            # test modified configuration is good or not
+    ```
+    Note:
+    * [certs.ldif]
+    * [key.ldif]
+    * Modify certificate and key in once may cause configuration bad, as a result I modified them separately.
+* Add firewall rule
+    ```
+    firewall-cmd --permanent --add-service=ldaps
+    firewall-cmd --reload
+    ```
+* Edit support protocol> modify /etc/sysconfig/slapd
+    ```
+    SLAPD_URLS="ldapi:/// ldap:/// ldaps:///"
+    ```
+* Restart service
+    ```
+    systemctl restart slapd
+    netstat -tunlp | grep slapd              # Check 636 port is listened
+    ```
