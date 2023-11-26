@@ -268,3 +268,33 @@ firewall-cmd --reload
     echo 'local4.* /var/log/ldap.log' >> /etc/rsyslog.conf
     systemctl restart rsyslog
     ```
+
+### Test LDAP connection (CP4) with CentOS
+* After set LDAP configuration in BMC, connect to bmc with LDAP user (hurdle)
+### Upgrade OpenSSL, create CA key/certificates, server key/certificates
+* Upgrade OpenSSL to 1.1.1b
+* Create CA key and certificate
+    ```
+    cd /etc/openldap/certs
+    openssl genrsa -des3 -out rootca.key 2048
+    openssl req -new -key rootca.key -out rootca.req  
+    openssl x509 -req -days 7305 -sha256 -extfile /usr/local/ssl/openssl.cnf -extensions v3_ca -signkey rootca.key -in 
+    rootca.req -out rootca.crt 
+    openssl x509 -in rootca.crt -outform der -out rootca.der
+    ```
+* Create Server key and certificate
+    ```
+    openssl genrsa -out ldapskey_wildcard.pem 2048
+    openssl req -new -key ldapskey_wildcard.pem -out ldapscert_wildcard.csr
+    openssl x509 -req -days 3650 -sha256 -extfile /usr/local/ssl/openssl.cnf -extensions v3_req -CA rootca.crt -CAkey rootca.key -CAserial rootca.srl -CAcreateserial -in ldapscert_wildcard.csr -out ldapscert_wildcard.pem
+    ```
+    Note:
+    * Using sha256 to ensure security strength
+    * Sign ca key for 7305 days (20 years)
+    * CP4 need CA signed certificate and ca key(Import to BMC as trusted CA)
+    * Transfer key format to der for CP4 import
+    * When sign certificate, common name should be set correctly
+        * wildcard: *.test.com
+        * FQDN: openldap.test.com
+    * [rootca.crt]
+    * [rootca.der]
