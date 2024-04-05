@@ -49,10 +49,12 @@
 
 16.In "Internet Protocol Version 4 (TCP/IPv4) Properties, Change DNS to "Use the following DNS server address",  
    the DNS IP address is Windows Server 2016 IP address
-![image](https://github.com/Dan-Hsu/avctrec/assets/149467807/650381cf-92c7-44b2-9add-595cb59e16ad)
+![image](https://github.com/Dan-Hsu/avctrec/assets/149467807/650381cf-92c7-44b2-9add-595cb59e16ad)  
 
 
-**B. 建立 AD-LDAP User**
+
+
+**B. 建立 AD-LDAP User**  
 1.In "Tools", select "Active Directory Users and Computers"
 ![image](https://github.com/Dan-Hsu/avctrec/assets/149467807/da90df19-8c05-4ccf-be1a-cfcd9ffbdfea)
 
@@ -90,9 +92,38 @@
 10.Add this service  
 ![image](https://github.com/Dan-Hsu/avctrec/assets/149467807/89ea9c3b-eb35-45c7-8cb2-722e61cad2b1)
 
-11.Restart System.
+11.Restart System.  
 
 
 **C. How to self-test AD-LDAP function**  
-1. In "Search Window", click "ldp"
+1.In "Search Window", input "ldp" to trigger "ldp" program  
+![image](https://github.com/Dan-Hsu/avctrec/assets/149467807/243bb781-a534-4eec-833f-f44dc1d4ea8b)
+
+2.In ldp, select "Connection -> Connect..."  
+![image](https://github.com/Dan-Hsu/avctrec/assets/149467807/38db3a19-6b7e-42af-a980-f7f0c464a46b)
+
+3.Input AD-LDAP server IP & Port number  
+![image](https://github.com/Dan-Hsu/avctrec/assets/149467807/c0bc851a-cb29-42d7-81f2-328f074550b4)
+
+4.Connection success, the ldp response data like this:
+![image](https://github.com/Dan-Hsu/avctrec/assets/149467807/f46fe4a4-6c10-4d3f-b5f7-bba1c4891fae)
+
+5.In ldp, select "Connection -> Bind"
+> User: test  
+> Password: Password1  
+
+![image](https://github.com/Dan-Hsu/avctrec/assets/149467807/be8e3354-e312-46ff-bea8-e0b8bb7975aa)  
+
+If bind success, the ldp response data like this:
+![image](https://github.com/Dan-Hsu/avctrec/assets/149467807/f7aaaa6a-c6b0-4ff0-beb5-b87d662095bc)
+
+6.In ldp, select "Viw -> Tree"  
+![image](https://github.com/Dan-Hsu/avctrec/assets/149467807/ffb764fd-a927-42c0-9756-5240b746898f)  
+
+In "Tree View" dialog, click "Base DN" option box, can see "DC=testldap, DC=com"  
+![image](https://github.com/Dan-Hsu/avctrec/assets/149467807/0f614e8a-d9a9-44ef-b21b-733e08f35f9c)  
+
+7.Select "DC=testldap, DC=com", click "OK" button, the ldp response data like this:  
+![image](https://github.com/Dan-Hsu/avctrec/assets/149467807/d1a1e348-6c60-48d5-80dc-7c5e8ba61f45)
+
 
