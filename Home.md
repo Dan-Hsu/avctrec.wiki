@@ -19,4 +19,4 @@ Welcome to the avctrec wiki!
  - [PXEBoot](https://github.com/Dan-Hsu/avctrec/wiki/PXEBoot)  
  - [Multi version OpenSSL](https://github.com/Dan-Hsu/avctrec/wiki/Multi-version-OpenSSL) 
  - [OpenSLP](https://github.com/Dan-Hsu/avctrec/wiki/OpenSLP)
-- [NTP](https://github.com/Dan-Hsu/avctrec/wiki/AD-LDAP)
+ - [AD-LDAP](https://github.com/Dan-Hsu/avctrec/wiki/AD-LDAP)
