@@ -19,4 +19,7 @@ Welcome to the avctrec wiki!
  - [PXEBoot](https://github.com/Dan-Hsu/avctrec/wiki/PXEBoot)  
  - [Multi version OpenSSL](https://github.com/Dan-Hsu/avctrec/wiki/Multi-version-OpenSSL) 
  - [OpenSLP](https://github.com/Dan-Hsu/avctrec/wiki/OpenSLP)
- - [AD-LDAP](https://github.com/Dan-Hsu/avctrec/wiki/AD-LDAP)
+ - [AD-LDAP](https://github.com/Dan-Hsu/avctrec/wiki/AD-LDAP)  
+
+## Manufacturer documentation  
+ - [Lenovo](https://github.com/Dan-Hsu/avctrec/wiki/Lenovo)  
