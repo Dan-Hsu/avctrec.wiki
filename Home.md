@@ -1,7 +1,8 @@
 Welcome to the avctrec wiki!  
 ## Ubuntu Server  
 
- - [Configure after install Ubuntu Server](https://github.com/Dan-Hsu/avctrec/wiki/Configure-after-install-Ubuntu-Server)
+ - [Configure after install Ubuntu Server](https://github.com/Dan-Hsu/avctrec/wiki/Configure-after-install-Ubuntu-Server)  
+ - [Install Chinese (Chewing) input](https://github.com/rlaich/avctrec/wiki/Install-Chinese-%28Chewing%29-input)
 
 ## Docker  
  - [Docker install](https://github.com/Dan-Hsu/avctrec/wiki/Docker-install)  
