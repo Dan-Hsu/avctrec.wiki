@@ -8,7 +8,11 @@ Welcome to the avctrec wiki!
  - [Docker build and Docker commit](https://github.com/Dan-Hsu/avctrec/wiki/Docker-build-and-Docker-commit)  
  - [Docker CPU Memory usage limit](https://github.com/Dan-Hsu/avctrec/wiki/Docker-CPU-Memory-usage-limit)  
 
-## Oauth2
+## VMWare Player  
+ - [Install VMware Player on Linux](https://github.com/Dan-Hsu/avctrec/wiki/InstallVMwarePlayeronLinux)  
+
+
+## Oauth2  
  - [Oauth2 study](https://github.com/Dan-Hsu/avctrec/wiki/Oauth2-study)  
 
 ## Setup servers
