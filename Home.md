@@ -25,6 +25,7 @@ Welcome to the avctrec wiki!
  - [Multi version OpenSSL](https://github.com/Dan-Hsu/avctrec/wiki/Multi-version-OpenSSL) 
  - [OpenSLP](https://github.com/Dan-Hsu/avctrec/wiki/OpenSLP)
  - [AD-LDAP](https://github.com/Dan-Hsu/avctrec/wiki/AD-LDAP)  
+ - [OpenLDAP in Ubuntu](https://github.com/Dan-Hsu/avctrec/wiki/OpenLDAP-in-Ubuntu)  
 
 ## Manufacturer documentation  
  - [Lenovo](https://github.com/Dan-Hsu/avctrec/wiki/Lenovo)  
