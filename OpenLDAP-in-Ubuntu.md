@@ -20,7 +20,7 @@ sudo nano /etc/hosts
 PS: 配置資料格式為這樣：  
 server-IP fqdn 主机名  
 
-寫完儲存設定檔，可使用Ping FQDN的方式確認是否設定完成與正確  
+* 寫完儲存設定檔，可使用Ping FQDN的方式確認是否設定完成與正確  
 ```
 ping ldap.example.com  
 ```  
@@ -33,10 +33,45 @@ sudo apt install slapd ldap-utils
 ```  
 ![2-install-openldap](https://github.com/Dan-Hsu/avctrec/assets/149467807/88f4bd28-7ff7-4376-a191-f3db1d0768bd)  
   
-安裝OpenLDAP的時候，系統會要求設置OpenLDAP管理員密碼，請輸入密碼並按下OK，在此步驟中，系統會要求再次確認密碼是否一致  
+* 安裝OpenLDAP的時候，系統會要求設置OpenLDAP管理員密碼，請輸入密碼並按下OK，在此步驟中，系統會要求再次確認密碼是否一致  
 ![3-setup-admin-password](https://github.com/Dan-Hsu/avctrec/assets/149467807/cf3b3e4e-e079-40e6-badb-7a382b70ca0e)
 
 ![4-confirm-admin-password](https://github.com/Dan-Hsu/avctrec/assets/149467807/955141cb-f1ff-4582-8c3f-67eecd20b5fd)
 
-PS: 我自己設定的密碼：Password1
+PS: 我自己設定的密碼：Password1  
+  
+  
+### Setup OpenLDAP in Ubuntu  
+* 啟動設定OpenLDAP command:  
+```
+sudo dpkg-reconfigure slapd  
+```  
+
+* 當出現"Omit OpenLDAP server configuration" 畫面時，請選擇"No"  
+![5-no-omit-ldap-config](https://github.com/Dan-Hsu/avctrec/assets/149467807/e7f050a5-6d26-42c3-a94a-fe2df7ca24eb)  
+  
+* 系統會要使用者設定OpenLDAP 的 DN 資訊，由於前面的FQDN設定中域名為 "example.com"，所以DN也設定成 "example.com"。  
+下圖是範例圖，請注意~~  
+![6-setup-default-dn](https://github.com/Dan-Hsu/avctrec/assets/149467807/0adfedc3-d09e-44d6-bedc-286e0c6d112c)  
+  
+* 系統會要使用者在此DN中的組織名稱，可以使用域名稱當作組織名稱，也可以另外設，但是為了簡單性，建議還是用域名稱當作組織名稱    
+下圖是範例圖，請注意~~  
+![7-setup-orgs-name](https://github.com/Dan-Hsu/avctrec/assets/149467807/f3e33032-168f-4699-a542-af138d7459d7)  
+  
+* 輸入 OpenLDAP Server的管理员密碼再次確認  
+![8-confirm-admin-password](https://github.com/Dan-Hsu/avctrec/assets/149467807/b9e95af9-f9ac-4009-a11f-6a540306ac36)  
+![9-confirm-admin-password](https://github.com/Dan-Hsu/avctrec/assets/149467807/b1bddbb1-d4a1-4cc7-93ca-676c2a5f5acf)  
+  
+* 在"是否刪除舊有數據庫時"，請選擇"No"  
+![10-purge-old-database-no](https://github.com/Dan-Hsu/avctrec/assets/149467807/1c548dc7-6cff-4e4b-82d9-65cba041062c)  
+
+* 在"是否移動舊有數據庫時"，請選擇"Yes"  
+![11-move-old-database-yes](https://github.com/Dan-Hsu/avctrec/assets/149467807/e46a3a6d-b5d3-454d-b40a-847b98d4322d)  
+  
+* 下面是 OpenLDAP 配置完成后的輸出結果圖  
+![12-reconfigure-openldap](https://github.com/Dan-Hsu/avctrec/assets/149467807/973ce695-64f7-4518-87ba-1d89bb7405e2)  
+
+
+
+
 
