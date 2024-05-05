@@ -71,6 +71,66 @@ sudo dpkg-reconfigure slapd
 * 下面是 OpenLDAP 配置完成后的輸出結果圖  
 ![12-reconfigure-openldap](https://github.com/Dan-Hsu/avctrec/assets/149467807/973ce695-64f7-4518-87ba-1d89bb7405e2)  
 
+* 使用以下命令編輯ldap.conf  
+```
+sudo nano /etc/ldap/ldap.conf  
+```  
+* 解除把被mark掉的Base和URL，並設定成以下的部分  
+```
+BASE dc=example,dc=com  
+URI  ldap://ldap.example.com  
+```  
+設定完成之後，儲存並離開.
+* 使用以下command，重新啟動slpad並確認slpad狀態  
+```
+sudo systemctl restart slapd  
+sudo systemctl status slapd  
+```  
+![13-check-openldap-service](https://github.com/Dan-Hsu/avctrec/assets/149467807/a59fe8ec-c01e-4b03-9509-c82c8732868c)
+
+至此，Openldap應該是使用DN dc=example,dc=com在運行，可以使用以下command，確認OpenLDAP到目前為止的基本配置是否符合上述設置    
+```
+sudo ldapsearch -Q -LLL -Y EXTERNAL -H ldapi:///  
+```  
+出現的結果，要如下圖所示  
+![image](https://github.com/Dan-Hsu/avctrec/assets/149467807/dfb0c865-e845-4d2d-9723-b74c1be7df9e)
+
+* 由於OpenLDAP默認環境中，並沒有memberOf，所以在創建OpenLDAP整個組織架構時，必須先把memberOf先Enable起來  
+> 先撰寫出一個文件 add_memberof_module.ldif，文件內容如下  
+```
+dn: cn=module,cn=config
+cn: module
+objectClass: olcModuleList
+olcModulePath: /usr/lib/ldap
+
+dn: cn=module{0},cn=config
+changetype: modify
+add: olcModuleLoad
+olcModuleLoad: memberof.la
+```  
+> 確認無誤之後，使用以下command，將此文件所設定參數放進OpenLDAP  
+```
+ldapadd -Q -Y EXTERNAL -H ldapi:/// -f add_memberof_module.ldif  
+```  
+> 再撰寫出一個文件 add_groupofnames_module.ldif，文件內容如下  
+```
+dn: olcOverlay=memberof,olcDatabase={1}mdb,cn=config
+objectClass: olcConfig
+objectClass: olcMemberOf
+objectClass: olcOverlayConfig
+objectClass: top
+olcOverlay: memberof
+olcMemberOfDangling: ignore
+olcMemberOfRefInt: TRUE
+olcMemberOfGroupOC: groupOfNames
+olcMemberOfMemberAD: member     
+olcMemberOfMemberOfAD: memberOf
+```  
+> 確認無誤之後，使用以下command，將此文件所設定參數放進OpenLDAP  
+```
+ldapadd -Q -Y EXTERNAL -H ldapi:/// -f add_groupofnames_module.ldif  
+```  
+至此，OpenLDAP的memberOf的功能應該已經啟動完成  
 
 
 
