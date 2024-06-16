@@ -11,71 +11,71 @@
 1.2	Other service environment setup.  
 1.2.1	DNS server FQDN setup  
 	由於在vSphere Client create/setup vTPM, 需要是用FQDN登入vSphere Client, 所以需要DNS Server  
-	“Server Manager” -> “DNS” -> “DNS Manager”
+	"Server Manager" -> "DNS" -> "DNS Manager"
 ![image](https://github.com/Dan-Hsu/avctrec/assets/149467807/f93dd92e-c677-4c36-ae4b-968d2f51e328)  
 
-	Select “Forward Lookup Zones”, click mouse right button, select “New Zone…”  
+	Select "Forward Lookup Zones", click mouse right button, select "New Zone"  
  ![image](https://github.com/Dan-Hsu/avctrec/assets/149467807/4c2204bb-e045-43b9-9a8b-36d85e0ae3b0)  
 
-	Click “Next” button.  
+	Click "Next" button.  
 ![image](https://github.com/Dan-Hsu/avctrec/assets/149467807/6d7e0b33-c398-4b7f-8957-823905474ecb)  
 
-	Select “Primary zone”, check “Store the zone in Active Directory ”, then click “Next” button.  
+	Select "Primary zone", check "Store the zone in Active Directory", then click "Next" button.  
 ![image](https://github.com/Dan-Hsu/avctrec/assets/149467807/914fb7cd-d157-4785-ba8d-f1e8d89a118c)
 
-	Select “To all DNS servers running on domain controllers in this domain: XXXXXXX.XXXX”, then click “Next” button.  
+	Select "To all DNS servers running on domain controllers in this domain: XXXXXXX.XXXX", then click "Next" button.  
 ![image](https://github.com/Dan-Hsu/avctrec/assets/149467807/9c31cd92-ac7c-4011-a73f-ad71bb5d98f6)
 
-	Input zone name “CERTAD.com” in “Zone name”, then click “Next” button.  
+	Input zone name "CERTAD.com" in "Zone name", then click "Next" button.  
 ![image](https://github.com/Dan-Hsu/avctrec/assets/149467807/6e0cc6eb-596a-4bff-a5d3-bc4ed217c0c5)
 
-	Select “Do not allow dynamic updates”, then click “Next” button.  
+	Select "Do not allow dynamic updates", then click "Next" button.  
 ![image](https://github.com/Dan-Hsu/avctrec/assets/149467807/01852dfe-d6e7-4b07-b2e1-4b30e819be1c)
 
-	Verify setup data was corrected, then click “Finish” button.  
+	Verify setup data was corrected, then click "Finish" button.  
 ![image](https://github.com/Dan-Hsu/avctrec/assets/149467807/218651bf-3280-4552-ae7d-ab16ff350103)
 
-	Right click on “Reverse Lookup Zones” and select “New Zone…”  
+	Right click on "Reverse Lookup Zones" and select "New Zone"   
 ![image](https://github.com/Dan-Hsu/avctrec/assets/149467807/b6b63615-219a-4097-931d-e40135f18eda)
 
-	New Zone Wizard “Next”  
+	New Zone Wizard "Next"  
 ![image](https://github.com/Dan-Hsu/avctrec/assets/149467807/4cf26495-1f39-4442-9de1-9a24fe69c208)
 
-	Zone Type “Next”  
+	Zone Type "Next"  
 ![image](https://github.com/Dan-Hsu/avctrec/assets/149467807/c6d4e071-ccb1-40f0-a705-475ebc884fe7)
 
-	Active Directory Zone Replication Scope “Next”  
+	Active Directory Zone Replication Scope "Next"  
 ![image](https://github.com/Dan-Hsu/avctrec/assets/149467807/253b5699-a645-4c51-bb02-ef7fdf736911)
 
-	Reverse Lookup Zone Name “Next”  
+	Reverse Lookup Zone Name "Next"  
 ![image](https://github.com/Dan-Hsu/avctrec/assets/149467807/5ae55a3e-a981-4a34-9f41-4adca5d0852d)
 
-	Reverse Lookup Zone Name -> “Network ID:192.168.10X”, this ip range depended on vSphere Client IP address.  
+	"Reverse Lookup Zone Name" -> "Network ID:192.168.10X", this ip range depended on vSphere Client IP address.  
 ![image](https://github.com/Dan-Hsu/avctrec/assets/149467807/de420187-5dad-4d75-8e6d-aae66ac04454)
 
-	Dynamic Update “Next”  
+	Dynamic Update "Next"  
 ![image](https://github.com/Dan-Hsu/avctrec/assets/149467807/da2f22cc-920f-42d5-8c71-1247f7153b29)
 
-	Completing the New Zone Wizard “Finish”  
+	Completing the New Zone Wizard "Finish"  
 ![image](https://github.com/Dan-Hsu/avctrec/assets/149467807/633029ae-00ed-4932-81f2-bdc20004eead)  
 	Add “100.168.192.in-addr.arpa” succeeded  
 
-	Click “CERTAD.com” in “Forward Lookup Zones”, click mouse right button, select  “New Host(A or AAAA)”.  
+	Click "CERTAD.com" in "Forward Lookup Zones", click mouse right button, select "New Host(A or AAAA)".  
 ![image](https://github.com/Dan-Hsu/avctrec/assets/149467807/1ff1495f-82d1-42a9-9422-687e1b6a99f8)  
 
-	Input data “vcenter” in “Name (uses parent domain name if blank)”, input vSphere Client IP to “IP address:”, click “Create associated pointer (PTR) record”,  then click “Add Host” button.  
+	Input data "vcenter" in "Name (uses parent domain name if blank)”, input vSphere Client IP to "IP address:", click "Create associated pointer (PTR) record", then click "Add Host" button.  
 ![image](https://github.com/Dan-Hsu/avctrec/assets/149467807/030ee04b-cc4f-4df1-884f-9112848b59ed)  
 
-	The DNS Server should be had vcenter DNS record in “Forward Lookup Zones” -> “CERTAD.com”.  
+	The DNS Server should be had vcenter DNS record in "Forward Lookup Zones" -> "CERTAD.com".  
 ![image](https://github.com/Dan-Hsu/avctrec/assets/149467807/a418689e-80b4-46e4-aad4-48b6b42e390b)
 
-	Return to “Reverse Lookup Zones” and click “100.168.192.in-addr.arpa” and refresh  
+	Return to "Reverse Lookup Zones" and click "100.168.192.in-addr.arpa" and refresh  
         Check the dns host add succeeded.  
 ![image](https://github.com/Dan-Hsu/avctrec/assets/149467807/de2e2d99-e3d3-4b6e-99d3-0222d3dfdd0f)  
 
 1.3	vSphere create vTPM  
 	透過以下網址進入SUT1 VMware ESXi Host Client  
-	https://192.168.101.28/  
+	https://192.168.101.28  
 	Account : administrator@vsphere.local  
         Password : Admin!23  
 ![image](https://github.com/Dan-Hsu/avctrec/assets/149467807/e697eca5-497b-4253-bb86-9f927704555b)
@@ -93,8 +93,8 @@
 ![image](https://github.com/Dan-Hsu/avctrec/assets/149467807/d1016c5a-cc53-4618-9ed0-f841c7449e1c)  
  
 	透過以下網址可進入SUT2 VMware vCenter Server 管理
-	https://192.168.100.13:5480/
-	https://vcenter.certad.com:5480/
+	https://192.168.100.13:5480
+	https://vcenter.certad.com:5480
 	Account : administrator@vsphere.local
 	Password : Admin!23
 ![image](https://github.com/Dan-Hsu/avctrec/assets/149467807/2553646f-bf9e-48ab-b4de-c2a67f754b3e)  
