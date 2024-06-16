@@ -12,6 +12,9 @@ Welcome to the avctrec wiki!
 ## VMWare Player  
  - [Install VMware Player on Linux](https://github.com/Dan-Hsu/avctrec/wiki/InstallVMwarePlayeronLinux)  
 
+## VMWare vSphere  
+ - [Install vTPM in VMWare vSphere](https://github.com/Dan-Hsu/avctrec/wiki/InstallvTPM)  
+
 
 ## Oauth2  
  - [Oauth2 study](https://github.com/Dan-Hsu/avctrec/wiki/Oauth2-study)  
