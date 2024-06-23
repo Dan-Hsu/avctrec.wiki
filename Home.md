@@ -13,6 +13,7 @@ Welcome to the avctrec wiki!
  - [Install VMware Player on Linux](https://github.com/Dan-Hsu/avctrec/wiki/InstallVMwarePlayeronLinux)  
 
 ## VMWare vSphere  
+ - [Install ESXI Clinetn & vCenter (VCSA)](https://github.com/Dan-Hsu/avctrec/wiki/InstallESXI-vCenter)  
  - [Install vTPM in VMWare vSphere](https://github.com/Dan-Hsu/avctrec/wiki/InstallvTPM)  
 
 
